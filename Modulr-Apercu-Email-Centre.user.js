@@ -1,15 +1,15 @@
 // ==UserScript==
 // @name         Modulr – Aperçu email centré
 // @namespace    https://github.com/BiggerThanTheMall/tampermonkey-ltoa
-// @version      1.0.0
+// @version      1.0.1
 // @description  Centre l’aperçu des emails dans Modulr
 // @author       LTOA
 // @match        https://courtage.modulr.fr/fr/scripts/emails/emails_list.php*
 // @run-at       document-idle
 // @grant        none
 
-// @updateURL    https://raw.githubusercontent.com/BiggerThanTheMall/tampermonkey-ltoa/main/Modulr-Apercu-Email-Centre.user.js
-// @downloadURL  https://raw.githubusercontent.com/BiggerThanTheMall/tampermonkey-ltoa/main/Modulr-Apercu-Email-Centre.user.js
+// @updateURL    https://raw.githubusercontent.com/BiggerThanTheMall/Modulr-Apercu-Email-Centre.user.js/main/Modulr-Apercu-Email-Centre.user.js
+// @downloadURL  https://raw.githubusercontent.com/BiggerThanTheMall/Modulr-Apercu-Email-Centre.user.js/main/Modulr-Apercu-Email-Centre.user.js
 // ==/UserScript==
 
 (function() {
