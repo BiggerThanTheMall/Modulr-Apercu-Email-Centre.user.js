@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Modulr – Aperçu email centré
 // @namespace    https://github.com/BiggerThanTheMall/tampermonkey-ltoa
-// @version      1.0.2
+// @version      1.0.3
 // @description  Centre l’aperçu des emails dans Modulr
 // @author       LTOA
 // @match        https://courtage.modulr.fr/fr/scripts/emails/emails_list.php*
@@ -35,18 +35,12 @@
     `;
     document.head.appendChild(style);
 
-    const observer = new MutationObserver(() => {
+    function syncPreviews() {
         document.querySelectorAll('.ui-tooltip.qtip').forEach(tip => {
-            if (tip.classList.contains('qtip-preview-centered')) return;
-
             const titleEl = tip.querySelector('.ui-tooltip-title');
-            if (!titleEl) return;
-
-            if (titleEl.textContent.trim() === 'Aperçu') {
-                tip.classList.add('qtip-preview-centered');
-            }
+            tip.classList.toggle('qtip-preview-centered', titleEl?.textContent.trim() === 'Aperçu');
         });
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
+    }
+    new MutationObserver(syncPreviews).observe(document.body, { childList: true, subtree: true, characterData: true });
+    syncPreviews();
 })();
